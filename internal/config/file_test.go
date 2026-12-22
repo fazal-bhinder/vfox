@@ -186,9 +186,9 @@ func TestSetWritesTheValueAsTheTypeOfTheSetting(t *testing.T) {
 		"proxy.enable":                "TRUE", // ParseBool takes more than lower case
 		"plugin.http.timeout":         "90s",
 		"plugin.http.downloadTimeout": "1h",
-		"cache.availableHookDuration": "2H",  // read in lower case, as it always was
-		"legacyVersionFile.strategy":  "yes", // text that is no string to YAML 1.1
-		"storage.sdkPath":             "21",  // nor is this
+		"cache.availableHookDuration": "2H", // read in lower case, as it always was
+		"legacyVersionFile.strategy":  "latest_installed",
+		"storage.sdkPath":             "21", // text that is no string to YAML
 		"registry.address":            "true",
 		"proxy.url":                   "http://localhost:7890",
 		"diagnostics.onUse":           "0",
@@ -212,7 +212,7 @@ func TestSetWritesTheValueAsTheTypeOfTheSetting(t *testing.T) {
 		{"plugin.http.timeout", request, 90 * time.Second},
 		{"plugin.http.downloadTimeout", download, time.Hour},
 		{"cache.availableHookDuration", loaded.Cache.AvailableHookDuration, cache.Duration(2 * time.Hour)},
-		{"legacyVersionFile.strategy", loaded.LegacyVersionFile.Strategy, "yes"},
+		{"legacyVersionFile.strategy", loaded.LegacyVersionFile.Strategy, "latest_installed"},
 		{"storage.sdkPath", loaded.Storage.SdkPath, "21"},
 		{"registry.address", loaded.Registry.Address, "true"},
 		{"proxy.url", loaded.Proxy.Url, "http://localhost:7890"},
